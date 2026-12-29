@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#31204f,#100d22 55%,#050713);color:white;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden}canvas{position:fixed;inset:0;pointer-events:none}main{position:relative;z-index:1;width:min(94%,620px);padding:28px 12px} .radhe{color:#ffd67c;letter-spacing:4px;font-size:22px}h1{font-size:clamp(30px,7vw,54px);margin:22px 0 0}.year{font-size:clamp(80px,22vw,150px);font-weight:900;line-height:1.1;background:linear-gradient(90deg,#ffd36b,#ff80b5,#b59aff,#ffd36b);background-size:200%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 0 15px #a8588b)}@keyframes shine{to{background-position:200%}}.clock{display:flex;justify-content:center;gap:9px;margin:22px 0}.unit{background:#ffffff12;border:1px solid #ffffff35;border-radius:15px;min-width:0;flex:1;max-width:100px;padding:14px 3px;box-shadow:0 0 15px #c38bff20}.num{font-size:clamp(23px,6vw,40px);font-weight:bold;color:#ffe29c;font-variant-numeric:tabular-nums}.label{font-size:11px;color:#e3d9ef;text-transform:uppercase;letter-spacing:1px}.card{padding:20px;border-radius:20px;border:1px solid #ffffff25;background:#ffffff0d;line-height:1.7;font-size:17px;color:#f3eaf9}.small{color:#ffda8b;font-size:15px}button{margin-top:18px;padding:12px 25px;border:0;border-radius:30px;background:linear-gradient(90deg,#ffce75,#ff8db9);color:#26162d;font-weight:bold;font-size:16px;cursor:pointer}#wish{display:none;margin-top:14px;color:#ffe29c}
+</style></head><body>
+<canvas id="sky"></canvas>
+<main><div class="radhe">🌸 Radhe Radhe 🌸</div>
+<h1>Happy New Year</h1><div class="year">2027</div>
+<div id="status" class="small">Countdown to 2027</div>
+<div class="clock">
+<div class="unit"><div class="num" id="days">00</div><div class="label">Days</div></div>
+<div class="unit"><div class="num" id="hours">00</div><div class="label">Hours</div></div>
+<div class="unit"><div class="num" id="mins">00</div><div class="label">Minutes</div></div>
+<div class="unit"><div class="num" id="secs">00</div><div class="label">Seconds</div></div>
+</div>
+<div class="card">✨ Wishing you a very Happy New Year 2027!<br><br>
+Abhi kuch hi din hue hain mile hue, lekin aapse milkar achha laga.
+Dua hai ki ye naya saal aapki life mein dher saari khushiyan,
+success aur positive vibes lekar aaye.<br><br>
+<strong>All the best for 2027! 🌟</strong></div>
+<button onclick="document.getElementById('wish').style.display='block';burst(innerWidth/2,innerHeight/3)">Open Best Wishes 🎁</button>
+<div id="wish">🌷 May this year bring you happiness, peace and success. Radhe Radhe! 🙏</div>
+</main>
+<script>
+const target=new Date('2027-01-01T00:00:00+05:30').getTime();
+function tick(){
+let s=Math.max(0,Math.floor((target-Date.now())/1000));
+let vals=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
+['days','hours','mins','secs'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+if(Date.now()>=target)document.getElementById('status').textContent='🎉 Welcome 2027!';
+}tick();setInterval(tick,1000);
+const c=document.getElementById('sky'),ctx=c.getContext('2d');
+let particles=[];
+function resize(){c.width=innerWidth;c.height=innerHeight}resize();addEventListener('resize',resize);
+function burst(x,y){let hue=Math.random()*360;for(let i=0;i<65;i++){let a=Math.random()*Math.PI*2,v=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,h:hue+Math.random()*35})}}
+function draw(){ctx.clearRect(0,0,c.width,c.height);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.012;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=`hsl(${p.h},100%,70%)`;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);requestAnimationFrame(draw)}draw();
+setInterval(()=>burst(Math.random()*c.width,Math.random()*c.height*.65),1100);
+</script></body></html>
